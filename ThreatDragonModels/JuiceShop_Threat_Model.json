@@ -1,0 +1,1552 @@
+{
+  "version": "2.6.2",
+  "release_version": "",
+  "released_at": "",
+  "summary": {
+    "title": "Juice Shop Secure Pipeline",
+    "owner": "Bernardo Pedro",
+    "description": "",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Bernardo Pedro"
+      },
+      {
+        "name": "Martim Antunes"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Data Flow Diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 435,
+              "y": 65
+            },
+            "size": {
+              "width": 670,
+              "height": 310
+            },
+            "attrs": {
+              "label": {
+                "text": "Docker Container Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "2b73898e-8e10-458d-af18-0da837f28b7c",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Docker Container Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "b2c55d65-8d3e-480e-aced-05286b5294c1",
+                "79b0b921-b2cd-4561-b9c5-15e9f6d04f10",
+                "fdde3a4f-e4ab-4601-9cfa-196a8ba6a46b"
+              ],
+              "containedElements": [
+                "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+                "a32d2cca-9ebb-436a-a5d3-0d8ad4559eec"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 82,
+              "y": 50
+            },
+            "size": {
+              "width": 114,
+              "height": 58
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer / User"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ef33ee74-bad3-4e61-b316-e8bb44c186d4"
+                },
+                {
+                  "group": "right",
+                  "id": "eaa2fedf-fd08-4c23-a25a-cc9c9baeb65b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ed25b16b-2095-455c-a97c-7827044c7aa5"
+                },
+                {
+                  "group": "left",
+                  "id": "b83d8110-a0db-4827-87b0-64f62a44fa80"
+                }
+              ]
+            },
+            "id": "0de0b19f-b1f0-4a64-9881-c91409e04815",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Customer / User",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "bf21de45-9399-48bb-aedd-a182a982f967",
+                  "title": "Account impersonation",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker logs in as another user through weak passwords, brute force or a forged JWT",
+                  "mitigation": "Strong password policy, rate limiting on login, MFA, JWT signed with a strong secret and short expiry",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "20"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 75,
+              "y": 290
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Web Browser"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6966c5ec-ff68-4175-924a-bf294c9d0899"
+                },
+                {
+                  "group": "right",
+                  "id": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4ed04167-0345-405d-8b1c-b3da120aacda"
+                },
+                {
+                  "group": "left",
+                  "id": "986f9f0e-6247-4bd2-9c9b-09ed040ad32b"
+                }
+              ]
+            },
+            "id": "02e67404-17dc-45e6-b866-b27b4a4d861e",
+            "data": {
+              "type": "tm.Process",
+              "name": "Web Browser",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "2c307d0d-9f77-4315-a853-876726a46265",
+                  "title": "Cross-site scripting (XSS)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Malicious script injected in search or reviews runs in the victim's browser and steals the session token",
+                  "mitigation": "Output encoding, Angular sanitisation, Content-Security-Policy, HttpOnly cookies",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "16"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 558,
+              "y": 128
+            },
+            "size": {
+              "width": 180,
+              "height": 180
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop Application"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6966c5ec-ff68-4175-924a-bf294c9d0899"
+                },
+                {
+                  "group": "right",
+                  "id": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4ed04167-0345-405d-8b1c-b3da120aacda"
+                },
+                {
+                  "group": "left",
+                  "id": "986f9f0e-6247-4bd2-9c9b-09ed040ad32b"
+                }
+              ]
+            },
+            "id": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+            "data": {
+              "type": "tm.Process",
+              "name": "Juice Shop Application",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "8b3a3f2f-6df4-48dd-b754-e9d1addcb71e",
+                  "title": "SQL injection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Unsanitised input in login and product search is concatenated into SQL, allowing login bypass and data extraction",
+                  "mitigation": "Parameterised queries / ORM, input validation, SAST in the pipeline",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "25"
+                },
+                {
+                  "id": "c3c48525-b869-4c30-80d2-ff7c236c1208",
+                  "title": "Denial of service by request flooding",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Mass requests or large uploads exhaust CPU and memory of the container.",
+                  "mitigation": "Rate limiting, upload size limits, CPU/memory limits in docker-compose.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "9"
+                },
+                {
+                  "id": "311820c2-76a7-4171-af03-0252b7d822c4",
+                  "title": "Actions not logged",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "Orders and account changes are not logged reliably, so a user can deny having performed them.",
+                  "mitigation": "Centralised logging with user, timestamp and IP; append-only logs and alerts.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "6"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 1,
+                "repudiation": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 930,
+              "y": 170
+            },
+            "size": {
+              "width": 118,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop DB"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1dd57d6d-801b-4f1c-bf1d-f07dc59028f3"
+                },
+                {
+                  "group": "right",
+                  "id": "f6774e24-1546-44d9-9b64-cb3930f54700"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b3779c1a-6168-44fd-a2c0-086f08587f48"
+                },
+                {
+                  "group": "left",
+                  "id": "b925c444-adfc-4477-a6d7-56800339e7c1"
+                }
+              ]
+            },
+            "id": "a32d2cca-9ebb-436a-a5d3-0d8ad4559eec",
+            "data": {
+              "type": "tm.Store",
+              "name": "Juice Shop DB",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "a3577351-4a13-4569-9cd0-17470b3422a9",
+                  "title": "Unauthorised data access",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Attacker reads user records and password hashes through injection or broken access control",
+                  "mitigation": "Least privilege DB account, encryption at rest, strong password hashing (bcrypt/argon2)",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "15"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "1 User requests",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "1 User requests"
+            ],
+            "id": "7666618e-e7b3-4abf-b775-f14354f8baaf",
+            "source": {
+              "cell": "0de0b19f-b1f0-4a64-9881-c91409e04815",
+              "port": "ed25b16b-2095-455c-a97c-7827044c7aa5"
+            },
+            "target": {
+              "cell": "02e67404-17dc-45e6-b866-b27b4a4d861e",
+              "port": "6966c5ec-ff68-4175-924a-bf294c9d0899"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "2 HTTP requests",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "9aad9cfe-0a2b-4135-88d1-a683c15c2da7",
+                  "title": "Traffic interception or tampering",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "HTTP without TLS lets a man-in-the-middle read or change credentials and session data",
+                  "mitigation": "HTTPS with TLS 1.2+ via reverse proxy, HSTS, Secure cookies",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "12"
+                }
+              ],
+              "trustBoundaryIds": [
+                "2b73898e-8e10-458d-af18-0da837f28b7c"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "2 HTTP requests"
+            ],
+            "id": "b2c55d65-8d3e-480e-aced-05286b5294c1",
+            "source": {
+              "cell": "02e67404-17dc-45e6-b866-b27b4a4d861e",
+              "port": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+            },
+            "target": {
+              "cell": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+              "port": "986f9f0e-6247-4bd2-9c9b-09ed040ad32b"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "3 HTTP responses",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "2b73898e-8e10-458d-af18-0da837f28b7c"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "3 HTTP responses"
+            ],
+            "id": "79b0b921-b2cd-4561-b9c5-15e9f6d04f10",
+            "source": {
+              "cell": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+              "port": "986f9f0e-6247-4bd2-9c9b-09ed040ad32b"
+            },
+            "target": {
+              "cell": "02e67404-17dc-45e6-b866-b27b4a4d861e",
+              "port": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "4 R/W",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "4 R/W"
+            ],
+            "id": "772b6e0d-9eb6-4e10-971c-00300041d9d0",
+            "source": {
+              "cell": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+              "port": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+            },
+            "target": {
+              "cell": "a32d2cca-9ebb-436a-a5d3-0d8ad4559eec",
+              "port": "b925c444-adfc-4477-a6d7-56800339e7c1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "5 Data",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "5 Data"
+            ],
+            "id": "085d2fc7-5e96-4cf1-95e8-7d591692ed25",
+            "source": {
+              "cell": "a32d2cca-9ebb-436a-a5d3-0d8ad4559eec",
+              "port": "b925c444-adfc-4477-a6d7-56800339e7c1"
+            },
+            "target": {
+              "cell": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+              "port": "b3c4c078-c440-405e-bb5e-86bfd13e4fa5"
+            },
+            "vertices": []
+          },
+          {
+            "position": {
+              "x": 64,
+              "y": 550
+            },
+            "size": {
+              "width": 112,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Developer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7beb631f-ae2c-4a1b-bb37-88f11adb7b52"
+                },
+                {
+                  "group": "right",
+                  "id": "cb52ca47-420d-4dfe-a011-c1aeb4980490"
+                },
+                {
+                  "group": "bottom",
+                  "id": "425207c0-0ddc-4f6e-9a25-53620c05e9bd"
+                },
+                {
+                  "group": "left",
+                  "id": "723d13ab-f0c4-48d9-8ed7-e1aa14149599"
+                }
+              ]
+            },
+            "id": "5cad596f-5d41-476f-9fc8-4823569c890b",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Developer",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": [],
+              "threatFrequency": {
+                "spoofing": 0,
+                "repudiation": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 474,
+              "y": 570
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "GitHub Repository"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bc8b3033-88e0-47a6-bcfa-50994c07aaaf"
+                },
+                {
+                  "group": "right",
+                  "id": "fabe246b-c05f-4aaa-a6ac-ca04b1d741ff"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a11f36d9-eee7-403c-a892-dc9c7dffdfd6"
+                },
+                {
+                  "group": "left",
+                  "id": "3d30288f-0453-453e-825f-003f9ab5af35"
+                }
+              ]
+            },
+            "id": "6f639936-b7ba-4204-93e0-f219f496d290",
+            "data": {
+              "type": "tm.Store",
+              "name": "GitHub Repository",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "05db8056-7072-42f7-be93-c76ec0d42e43",
+                  "title": "Secrets committed to the repository",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Keys, tokens or config.env pushed to GitHub become readable by anyone with access to the repo history.",
+                  "mitigation": ".gitignore, Gitleaks pre-commit hook, Gitleaks job in CI, GitHub push protection.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "20"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 759,
+              "y": 536
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Actions Runner"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "c6186d8a-b551-49f2-9a37-0e30022ba4dd"
+                },
+                {
+                  "group": "right",
+                  "id": "b2435296-8562-4dd8-a4dc-7fc2413a42e5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "32c9f7ee-b5d5-4908-bd7b-93078732fd6b"
+                },
+                {
+                  "group": "left",
+                  "id": "b10ff115-6dbc-4be6-b36a-5ab3510c0b3f"
+                }
+              ]
+            },
+            "id": "3db48ae9-026b-4da9-8c35-6f4c7154f665",
+            "data": {
+              "type": "tm.Process",
+              "name": "Actions Runner",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 377,
+              "y": 517
+            },
+            "size": {
+              "width": 588,
+              "height": 190
+            },
+            "attrs": {
+              "label": {
+                "text": "GitHub / CI-CD Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "52383608-5a08-465e-9467-0c036da7297d",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "GitHub / CI-CD Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "25bc61a2-89a6-4014-92fb-3b58c7bd8eae",
+                "fdde3a4f-e4ab-4601-9cfa-196a8ba6a46b"
+              ],
+              "containedElements": [
+                "6f639936-b7ba-4204-93e0-f219f496d290",
+                "3db48ae9-026b-4da9-8c35-6f4c7154f665"
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "6 git push",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "52383608-5a08-465e-9467-0c036da7297d"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "6 git push"
+            ],
+            "id": "25bc61a2-89a6-4014-92fb-3b58c7bd8eae",
+            "source": {
+              "cell": "5cad596f-5d41-476f-9fc8-4823569c890b",
+              "port": "cb52ca47-420d-4dfe-a011-c1aeb4980490"
+            },
+            "target": {
+              "cell": "6f639936-b7ba-4204-93e0-f219f496d290",
+              "port": "3d30288f-0453-453e-825f-003f9ab5af35"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "7 trigger",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "7 trigger"
+            ],
+            "id": "a45f91a6-1b01-4159-99de-76eb849727a4",
+            "source": {
+              "cell": "6f639936-b7ba-4204-93e0-f219f496d290",
+              "port": "fabe246b-c05f-4aaa-a6ac-ca04b1d741ff"
+            },
+            "target": {
+              "cell": "3db48ae9-026b-4da9-8c35-6f4c7154f665",
+              "port": "b10ff115-6dbc-4be6-b36a-5ab3510c0b3f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "8 Build / deploy",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "a097e469-8ce7-437a-be75-2e5608432528",
+                  "title": "Compromised or unpinned container image",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "The :latest tag can change or be poisoned upstream, and the container runs as root.",
+                  "mitigation": "Pin image by digest, scan with Trivy, run as non-root, read_only and no-new-privileges.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "12"
+                }
+              ],
+              "trustBoundaryIds": [
+                "2b73898e-8e10-458d-af18-0da837f28b7c",
+                "52383608-5a08-465e-9467-0c036da7297d"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "8 Build / deploy"
+            ],
+            "id": "fdde3a4f-e4ab-4601-9cfa-196a8ba6a46b",
+            "source": {
+              "cell": "3db48ae9-026b-4da9-8c35-6f4c7154f665",
+              "port": "c6186d8a-b551-49f2-9a37-0e30022ba4dd"
+            },
+            "target": {
+              "cell": "e3b85dbf-3139-4cb2-af25-67f98c256ccf",
+              "port": "4ed04167-0345-405d-8b1c-b3da120aacda"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 9
+  }
+}

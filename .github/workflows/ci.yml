@@ -71,6 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - uses: actions/checkout@v4
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
@@ -84,6 +85,7 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+          args: "--ignorefile .trivyignore"
 
   secret-scan:
     runs-on: ubuntu-latest
